@@ -1,16 +1,33 @@
-namespace GymManagementSystem
+using GymManagementSystem.DAL.Data.DbContexts;
+using Microsoft.EntityFrameworkCore;
+using GymManagementSystem.DAL.Repositories;
+using GymManagementSystem.DAL.Repositories.Interfaces;
+using GymManagementSystem.BLL.services.Interfaces;
+using GymManagementSystem.BLL.services.Classes;
+namespace GymManagementSystem.DAL.Repositories.Classes
 {
     public class Program
     {
         public static void Main(string[] args)
         {
+            #region Project
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            //Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddDbContext<GymDbContext>(Options =>
+            {
+                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+
 
             var app = builder.Build();
-
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -31,6 +48,7 @@ namespace GymManagementSystem
                 .WithStaticAssets();
 
             app.Run();
+            #endregion
         }
     }
 }

@@ -1,10 +1,11 @@
-﻿using GymManagementSystem.Models;
+﻿using GymManagementSystem.DAL.Data.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace GymManagementSystem.Configrations
+namespace GymManagementSystem.DAL.Data.Configurations
 {
-    public class PlanConfiguration : IEntityTypeConfiguration<Plan>
+    #region configration
+    public class PlanConfigurations : IEntityTypeConfiguration<Plan>
     {
         public void Configure(EntityTypeBuilder<Plan> builder)
         {
@@ -12,9 +13,9 @@ namespace GymManagementSystem.Configrations
                 .HasColumnType("Varchar")
                 .HasMaxLength(50);
             builder.Property(P => P.Description)
-                .HasMaxLength (200);
+                .HasMaxLength(200);
             builder.Property(P => P.Price)
-                .HasPrecision (10,2);
+                .HasPrecision(10, 2);
             builder.Property(P => P.CreateAt)
                 .HasDefaultValueSql("GetDate()");
             builder.ToTable(TB =>
@@ -23,4 +24,5 @@ namespace GymManagementSystem.Configrations
             });
         }
     }
+    #endregion
 }
